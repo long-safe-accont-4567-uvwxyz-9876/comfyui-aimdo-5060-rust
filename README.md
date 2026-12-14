@@ -9,6 +9,7 @@ This package keeps the official ComfyUI and `comfy-aimdo` source snapshots and a
 - `upstream/ComfyUI` at commit `30764800f2e3f7459de852f2e9230c7beae1b386`, with `comfy-aimdo==0.6.2` pinned.
 - `upstream/comfy-aimdo` at commit `8d6077b58333d651ea46cef4ab880a8adb7ac9ce`.
 - `runtime/aimdo5060` for local diagnostics, admission checks, retries, heartbeats, and `127.0.0.1:8189` control endpoints.
+- `upstream/ComfyUI/custom_nodes/ComfyUI-AIMDO5060` adds ComfyUI nodes for live memory status, adaptive video planning, allocator flushing, and a local metrics panel.
 - `supervisor` for bounded worker restarts and stale-heartbeat termination.
 - `profiles/rtx5060_8gb_h3_stream_safe.toml` for the first smoke test.
 - `profiles/rtx5060_8gb_h3_1k.toml` for an experimental 1K-class offline profile.

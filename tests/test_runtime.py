@@ -5,7 +5,6 @@ import threading
 import unittest
 from http.client import HTTPConnection
 from pathlib import Path
-import tempfile
 
 from aimdo5060.config import load_profile
 from aimdo5060.control_server import ControlServer
@@ -46,6 +45,40 @@ class RuntimeTests(unittest.TestCase):
             response = connection.getresponse()
             self.assertEqual(response.status, 200)
             self.assertTrue(server.cancel_requested)
+            connection.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+    def test_ui_job_events_and_cors(self) -> None:
+        profile = load_profile(PROFILE)
+        server = ControlServer(("127.0.0.1", 0), profile)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            connection = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+            connection.request("OPTIONS", "/v1/jobs", headers={"Origin": "http://localhost:3000"})
+            response = connection.getresponse()
+            self.assertEqual(response.status, 204)
+            self.assertEqual(response.getheader("Access-Control-Allow-Origin"), "http://localhost:3000")
+            response.read()
+            connection.request("OPTIONS", "/v1/jobs", headers={"Origin": "http://localhost.evil"})
+            response = connection.getresponse()
+            self.assertIsNone(response.getheader("Access-Control-Allow-Origin"))
+            response.read()
+
+            body = json.dumps({"prompt": "test"})
+            connection.request("POST", "/v1/jobs", body=body, headers={"Content-Type": "application/json"})
+            response = connection.getresponse()
+            self.assertEqual(response.status, 202)
+            job = json.loads(response.read())
+            self.assertEqual(job["status"], "queued")
+
+            connection.request("GET", "/v1/events?once=1")
+            response = connection.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertIn("event: state", response.read().decode())
             connection.close()
         finally:
             server.shutdown()

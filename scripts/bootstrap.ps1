@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$InstallMissing,[string]$Python = "python")
+param([switch]$InstallMissing,[string]$Python = "python",[string]$TorchIndexUrl = "https://download.pytorch.org/whl/cu128")
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $Comfy = Join-Path $Root "upstream\ComfyUI"
@@ -22,7 +22,7 @@ if (-not (Test-Path $Venv)) { & $Python -m venv $Venv }
 $Py = Join-Path $Venv "Scripts\python.exe"
 & $Py -m pip install --upgrade pip setuptools wheel
 # RTX 50 class GPUs need CUDA 12.8+ wheels. Leave the PyTorch version unpinned.
-& $Py -m pip install --upgrade torch torchvision --index-url https://download.pytorch.org/whl/cu128
+& $Py -m pip install --upgrade torch torchvision --index-url $TorchIndexUrl
 & $Py -m pip install --upgrade -r (Join-Path $Comfy "requirements.txt")
 & $Py -m pip install --upgrade (Join-Path $Root "runtime")
-Write-Host "Environment ready. Run scripts\diagnose.ps1 and scripts\build_rust.ps1."
+Write-Host "Environment ready. Run scripts\diagnose.ps1 -Strict and scripts\build_rust.ps1 -RunTests."
