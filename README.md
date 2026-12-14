@@ -23,6 +23,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\bootstrap.ps1 -InstallMissing
 .\scripts\diagnose.ps1
 .\scripts\build_rust.ps1 -InstallRust
+.\scripts\verify.ps1 -RunRust
 .\scripts\run_h3.ps1 -Profile profiles\rtx5060_8gb_h3_stream_safe.toml
 ```
 
