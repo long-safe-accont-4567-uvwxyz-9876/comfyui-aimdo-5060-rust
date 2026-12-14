@@ -1,0 +1,51 @@
+# Conservative smoke-test profile for an RTX 5060 Laptop GPU with 8 GiB VRAM.
+# Use this first to validate the driver, CUDA wheel, and model files.
+[hardware]
+vram_total_mib = 8192
+system_ram_gib = 40
+
+[vram]
+headroom_mib = 1024
+hard_limit_mib = 6656
+emergency_reserve_mib = 1024
+poll_interval_ms = 500
+
+[ram]
+active_cache_gib = 4
+inactive_cache_gib = 8
+pinned_pool_mib = 256
+max_rss_gib = 30
+
+[comfy]
+reserve_vram_gib = 1.0
+vram_headroom_gib = 0.0
+cpu_vae = true
+force_fp16 = true
+cache_ram = true
+
+[video]
+width = 448
+height = 256
+frames = 17
+fps = 12
+temporal_chunk = 2
+temporal_overlap = 1
+spatial_tile = 224
+spatial_overlap = 32
+stream_queue = 1
+
+[performance]
+prefetch = false
+use_sage_attention = false
+use_flash_attention = true
+allow_tf32 = true
+
+[recovery]
+max_retries = 3
+retry_backoff_ms = 500
+reduce_tile_factor = 0.75
+reduce_chunk_factor = 0.5
+worker_timeout_s = 180
+heartbeat_timeout_s = 30
+restart_worker_on_cuda_error = true
+save_manifest_before_restart = true

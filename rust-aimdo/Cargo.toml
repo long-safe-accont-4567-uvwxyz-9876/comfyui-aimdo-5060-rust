@@ -1,0 +1,13 @@
+[package]
+name = "rust-aimdo-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Deterministic VRAM page scheduler for the aimdo replacement project"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+cuda-vmm = []

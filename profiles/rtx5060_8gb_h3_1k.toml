@@ -1,0 +1,55 @@
+# Safe defaults for a Windows 11 RTX 5060 Laptop class GPU with 8 GiB VRAM
+[hardware]
+vram_total_mib = 8192
+system_ram_gib = 40
+
+[vram]
+# Keep WDDM, desktop composition and driver allocations outside the workload.
+headroom_mib = 896
+# Admission target. Aimdo may reserve virtual address space beyond this value.
+hard_limit_mib = 7168
+emergency_reserve_mib = 768
+poll_interval_ms = 500
+
+[ram]
+active_cache_gib = 6
+inactive_cache_gib = 12
+pinned_pool_mib = 512
+max_rss_gib = 34
+
+[comfy]
+# ComfyUI's current mainline requires cudaMallocAsync for diffusion graphs.
+reserve_vram_gib = 0.875
+vram_headroom_gib = 0.0
+cpu_vae = true
+force_fp16 = true
+cache_ram = true
+
+[video]
+# 1K-class H3 target. Change to 1024x576 if this profile cannot sustain the model.
+width = 1280
+height = 768
+frames = 49
+fps = 24
+temporal_chunk = 4
+temporal_overlap = 1
+spatial_tile = 256
+spatial_overlap = 32
+stream_queue = 2
+
+[performance]
+# Use only after a short stability run. Set false when diagnosing a driver crash.
+prefetch = true
+use_sage_attention = true
+use_flash_attention = true
+allow_tf32 = true
+
+[recovery]
+max_retries = 3
+retry_backoff_ms = 250
+reduce_tile_factor = 0.75
+reduce_chunk_factor = 0.75
+worker_timeout_s = 180
+heartbeat_timeout_s = 30
+restart_worker_on_cuda_error = true
+save_manifest_before_restart = true

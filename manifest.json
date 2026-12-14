@@ -1,0 +1,23 @@
+{
+  "name": "aimdo5060-kit",
+  "purpose": "Windows RTX 5060 8GB runtime kit for ComfyUI and MiniMax H3",
+  "generated_at_utc": "2026-12-14",
+  "upstream": {
+    "comfyui_repo": "https://github.com/Comfy-Org/ComfyUI",
+    "comfyui_release": "v0.48.0",
+    "comfyui_commit": "30764800f2e3f7459de852f2e9230c7beae1b386",
+    "comfyui_requirement": "comfy-aimdo==0.6.2",
+    "aimdo_repo": "https://github.com/Comfy-Org/comfy-aimdo",
+    "aimdo_commit": "8d6077b58333d651ea46cef4ab880a8adb7ac9ce"
+  },
+  "target": {
+    "os": "Windows 11",
+    "gpu": "NVIDIA RTX 5060 Laptop GPU, 8 GiB class",
+    "ram_gib": 40,
+    "workload": "MiniMax H3 open-weights local video with streaming-friendly chunking"
+  },
+  "validation": {
+    "host_build": "Linux CPU container, no NVIDIA GPU, no CUDA, no Windows toolchain",
+    "status": "source_and_scripts_validated_only"
+  }
+}

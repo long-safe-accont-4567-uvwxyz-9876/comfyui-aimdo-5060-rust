@@ -1,0 +1,9 @@
+[package]
+name = "aimdo5060-supervisor"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[[bin]]
+name = "aimdo5060-supervisor"
+path = "src/main.rs"
